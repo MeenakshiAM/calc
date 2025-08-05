@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Practice Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background-color: #1f2937;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      width: 320px;
+    }
+
+    .display {
+      background: #111827;
+      color: #fefefe;
+      font-size: 2rem;
+      text-align: right;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 1.25rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #374151;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #4b5563;
+    }
+
+    .equal {
+      grid-column: span 2;
+      background-color: #10b981;
+    }
+
+    .equal:hover {
+      background-color: #059669;
+    }
+
+    .clear {
+      background-color: #ef4444;
+    }
+
+    .clear:hover {
+      background-color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="clear" onclick="clears()">C</button>
+      <button onclick="backspace()">←</button>
+      <button onclick="append('%')">%</button>
+      <button onclick="append('/')">/</button>
+      <button class="nos"onclick="append('7')">7</button>
+      <button class="nos"onclick="append('8')">8</button>
+      <button class="nos"onclick="append('9')">9</button>
+      <button onclick="append('*')">*</button>
+      <button class="nos"onclick="append('4')">4</button>
+      <button class="nos"onclick="append('5')">5</button>
+      <button class="nos" onclick="append('6')">6</button>
+      <button onclick="append('-')">-</button>
+      <button class="nos" onclick="append('1')">1</button>
+      <button class="nos" onclick="append('2')">2</button>
+      <button class="nos" onclick="append('3')">3</button>
+      <button onclick="append('+')">+</button>
+      <button class="nos" onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button class="equal" onclick=view()>=</button>
+    </div>
+  </div>
+  <script>
+    let val = document.getElementById("display").innerHTML;
+    function append(c){
+      if(val == 0){
+        val = c;
+        document.getElementById("display").innerText=val;
+      }
+      else{
+        val = val + c;
+        document.getElementById("display").innerText=val;
+      }
+    }
+
+    function clears(){
+      document.getElementById("display").innerText=0;
+    }
+
+    function backspace(){
+      val = val.slice(0,-1)|| "0";
+       document.getElementById("display").innerText=val;
+    }
+    function view(){
+         try {
+        display.innerText = eval(display.innerText);
+      } catch {
+        display.innerText = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
